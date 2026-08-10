@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme (default) */
+    --color-deep: 247 248 250;
+    --color-panel: 255 255 255;
+    --color-panel2: 240 242 246;
+    --color-line: 224 228 235;
+
+    --color-ink: 12 16 26;
+    --color-muted: 74 83 104;
+    --color-faint: 129 138 156;
+
+    --color-signal: 8 145 178;
+    --color-signal-soft: 37 99 235;
+    --color-result: 180 83 9;
+    --color-result-soft: 217 119 6;
+  }
+
+  .dark {
+    --color-deep: 7 10 18;
+    --color-panel: 13 18 32;
+    --color-panel2: 17 23 41;
+    --color-line: 27 35 52;
+
+    --color-ink: 245 247 250;
+    --color-muted: 138 147 172;
+    --color-faint: 91 100 121;
+
+    --color-signal: 45 212 232;
+    --color-signal-soft: 79 124 255;
+    --color-result: 255 184 77;
+    --color-result-soft: 255 212 138;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-deep text-ink font-body antialiased transition-colors duration-300;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgb(var(--color-signal-soft) / 0.15), transparent),
+      linear-gradient(rgb(var(--color-line) / 0.7) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--color-line) / 0.7) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+    background-position: 0 0, -1px -1px, -1px -1px;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-signal) / 0.25);
+    color: rgb(var(--color-ink));
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--color-deep));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--color-line));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--color-signal));
+  }
+
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-signal-gradient bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 0 1px rgb(var(--color-signal) / 0.15), 0 0 40px -12px rgb(var(--color-signal) / 0.25);
+  }
+}
